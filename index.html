@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Den - Login & OTP Verification</title>
+  <!-- Font Awesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Font Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #12141d;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    /* Controller Tampilan Halaman */
+    .view-section {
+      display: none;
+      width: 100%;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    /* =========================================================
+       1. STYLES LOGIN CARD
+       ========================================================= */
+    .login-card {
+      background-color: #1c1e29;
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .avatar-container {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 15px;
+      position: relative;
+    }
+
+    .husky-avatar {
+      width: 100%;
+      height: 100%;
+      background: #e2e8f0;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border: 3px solid #3b82f6;
+    }
+
+    .husky-svg {
+      width: 80px;
+      height: 80px;
+    }
+
+    .app-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .app-subtitle {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 14px 45px 14px 16px;
+      background-color: #2a2d3d;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .input-wrapper input:focus {
+      border-color: #3b82f6;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #6b7280;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 15px;
+      color: #6b7280;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .toggle-password:hover {
+      color: #9ca3af;
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #9ca3af;
+      cursor: pointer;
+    }
+
+    .remember-me input {
+      accent-color: #3b82f6;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .forgot-password {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .forgot-password:hover {
+      color: #3b82f6;
+    }
+
+    .btn-signin {
+      width: 100%;
+      padding: 14px;
+      background-color: #3b82f6;
+      border: none;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn-signin:hover {
+      background-color: #2563eb;
+    }
+
+    .divider {
+      margin: 25px 0;
+      font-size: 12px;
+      color: #6b7280;
+      position: relative;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 1px;
+      background-color: #374151;
+    }
+
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+
+    .social-login {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .btn-social {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      background-color: #2a2d3d;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn-social:hover {
+      background-color: #374151;
+    }
+
+    .signup-text {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .signup-text a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .signup-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       2. STYLES OTP VERIFICATION
+       ========================================================= */
+    .otp-wrapper-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .component-tag {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #6e7681;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .otp-title {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .otp-subtitle {
+      font-size: 14px;
+      color: #8b949e;
+      line-height: 1.5;
+      margin-bottom: 36px;
+    }
+
+    .otp-subtitle span {
+      color: #e6edf3;
+      font-weight: 500;
+    }
+
+    .otp-input-container {
+      position: relative;
+      display: flex;
+      gap: 14px;
+      margin-bottom: 40px;
+      z-index: 2;
+    }
+
+    .slot {
+      width: 62px;
+      height: 64px;
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 14px;
+      font-size: 22px;
+      font-weight: 500;
+      color: #ffffff;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .slot:focus {
+      border-color: #58a6ff;
+      box-shadow: 0 0 0 1px #58a6ff;
+    }
+
+    .resend-info {
+      font-size: 13px;
+      color: #8b949e;
+      z-index: 2;
+    }
+
+    .resend-info a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+
+    .orbit-canvas {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 380px;
+      height: 380px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .orbit-canvas.active {
+      opacity: 1;
+    }
+
+    .orbit-ring {
+      fill: none;
+      stroke: #21262d;
+      stroke-width: 1.5;
+      stroke-dasharray: 2 6;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .orbit-hub {
+      fill: #238636;
+      transition: transform 0.3s ease;
+    }
+
+    .orbit-particle {
+      fill: #2ea043;
+      transform-origin: center;
+    }
+
+    .toast-overlay {
+      position: absolute;
+      bottom: -60px;
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      padding: 10px 16px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .toast-overlay.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-btn {
+      background: #ffffff;
+      color: #0d1117;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. HALAMAN LOGIN ================= -->
+  <section id="loginSection" class="view-section active">
+    <div class="login-card">
+      <div class="avatar-container">
+        <div class="husky-avatar">
+          <svg class="husky-svg" viewBox="0 0 100 100">
+            <!-- Telinga -->
+            <polygon points="20,15 35,40 10,40" fill="#475569" />
+            <polygon points="23,20 32,38 14,38" fill="#f8fafc" />
+            <polygon points="80,15 65,40 90,40" fill="#475569" />
+            <polygon points="77,20 68,38 86,38" fill="#f8fafc" />
+            <!-- Kepala -->
+            <circle cx="50" cy="50" r="35" fill="#475569" />
+            <!-- Muka Putih -->
+            <path d="M 25 50 Q 50 25 75 50 Q 50 80 25 50 Z" fill="#ffffff" />
+            <!-- Mata -->
+            <circle id="left-eye" cx="38" cy="48" r="4" fill="#38bdf8" />
+            <circle id="right-eye" cx="62" cy="48" r="4" fill="#38bdf8" />
+            <circle cx="39" cy="47" r="1.5" fill="#ffffff" />
+            <circle cx="63" cy="47" r="1.5" fill="#ffffff" />
+            <!-- Hidung & Mulut -->
+            <ellipse cx="50" cy="58" rx="5" ry="3.5" fill="#1e293b" />
+            <path d="M 47 63 Q 50 66 53 63" stroke="#1e293b" stroke-width="1.5" fill="none" />
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="app-title">Den</h1>
+      <p class="app-subtitle">Welcome back. Your husky's keeping watch.</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <div class="input-wrapper">
+            <input type="text" id="username" placeholder="Username" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="input-wrapper">
+            <input type="password" id="password" placeholder="Password" required>
+            <i class="fa-regular fa-eye toggle-password" id="togglePassword"></i>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox"> Remember me
+          </label>
+          <a href="#" class="forgot-password">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-signin">Sign in</button>
+      </form>
+
+      <div class="divider">or continue with</div>
+
+      <div class="social-login">
+        <button class="btn-social">
+          <i class="fa-brands fa-google" style="color: #ea4335;"></i> Google
+        </button>
+        <button class="btn-social">
+          <i class="fa-brands fa-apple"></i> Apple
+        </button>
+      </div>
+
+      <div class="signup-text">
+        New to Den? <a href="#">Create account</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. HALAMAN OTP ================= -->
+  <section id="otpSection" class="view-section">
+    <div class="otp-wrapper-card">
+      <div class="component-tag">Component . 89</div>
+      <h1 class="otp-title">OTP Verification v3</h1>
+      <p class="otp-subtitle">
+        Enter the 4-digit code we sent to <span>+1 415 ••• 0142</span>.
+      </p>
+
+      <div class="otp-input-container">
+        <input type="text" class="slot" maxlength="1" inputmode="numeric">
+        <input type="text" class="slot" maxlength="1" inputmode="numeric">
+        <input type="text" class="slot" maxlength="1" inputmode="numeric">
+        <input type="text" class="slot" maxlength="1" inputmode="numeric">
+      </div>
+
+      <p class="resend-info" id="resendText">
+        Didn't receive the code? Resend in <span id="timer">25</span>s
+      </p>
+
+      <!-- SVG Animation -->
+      <svg class="orbit-canvas" id="orbitCanvas" viewBox="0 0 200 200">
+        <circle class="orbit-ring" cx="100" cy="100" r="75" />
+        <circle class="orbit-hub" id="hub" cx="100" cy="100" r="8" />
+        <g id="particleGroup">
+          <circle class="orbit-particle" cx="100" cy="25" r="7" />
+          <circle class="orbit-particle" cx="175" cy="100" r="7" />
+          <circle class="orbit-particle" cx="100" cy="175" r="7" />
+          <circle class="orbit-particle" cx="25" cy="100" r="7" />
+        </g>
+      </svg>
+
+      <!-- Auto-fill Toast UI -->
+      <div class="toast-overlay" id="toast">
+        <div style="text-align: left; font-size: 12px;">
+          <div style="color: #8b949e;">MESSAGE • OTP</div>
+          <div style="color: #fff; font-weight: 500;"><strong style="color:#58a6ff;">DGAI</strong> is your verification code.</div>
+        </div>
+        <button class="toast-btn" id="fillBtn">Fill</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Elements Controller
+    const loginSection = document.getElementById('loginSection');
+    const otpSection = document.getElementById('otpSection');
+    const loginForm = document.getElementById('loginForm');
+
+    /* === LOGIC 1: LOGIN FORM === */
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#password');
+    const leftEye = document.getElementById('left-eye');
+    const rightEye = document.getElementById('right-eye');
+    const inputs = document.querySelectorAll('#loginForm input');
+
+    // Toggle Intip Password
+    togglePassword.addEventListener('click', function () {
+      const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+      password.setAttribute('type', type);
+      this.classList.toggle('fa-eye');
+      this.classList.toggle('fa-eye-slash');
+    });
+
+    // Gerakan mata husky saat mengetik
+    inputs.forEach(input => {
+      input.addEventListener('input', (e) => {
+        const valLength = e.target.value.length;
+        const move = Math.min(Math.max(valLength * 0.3, -3), 3);
+        leftEye.setAttribute('cx', 38 + move);
+        rightEye.setAttribute('cx', 62 + move);
+      });
+
+      input.addEventListener('blur', () => {
+        leftEye.setAttribute('cx', 38);
+        rightEye.setAttribute('cx', 62);
+      });
+    });
+
+    // Submit Form -> Pindah ke Tampilan OTP
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Sembunyikan Halaman Login, Tampilkan OTP
+      loginSection.classList.remove('active');
+      otpSection.classList.add('active');
+
+      // Focus ke slot OTP pertama
+      slots[0].focus();
+
+      // Jalankan Timer Countdown
+      startTimer();
+
+      // Tampilkan Toast SMS otomatis setelah 1 detik
+      setTimeout(() => {
+        toast.classList.add('show');
+      }, 1000);
+    });
+
+    /* === LOGIC 2: OTP VERIFICATION === */
+    const slots = document.querySelectorAll('.slot');
+    const orbitCanvas = document.getElementById('orbitCanvas');
+    const particleGroup = document.getElementById('particleGroup');
+    const toast = document.getElementById('toast');
+    const fillBtn = document.getElementById('fillBtn');
+    const timerSpan = document.getElementById('timer');
+
+    // Tombol Fill pada Toast SMS
+    fillBtn.addEventListener('click', () => {
+      const code = ['4', '7', '1', '9'];
+      slots.forEach((slot, index) => {
+        slot.value = code[index];
+      });
+      toast.classList.remove('show');
+      triggerOrbitAnimation();
+    });
+
+    // Navigasi Keyboard pada Slot OTP
+    slots.forEach((slot, idx) => {
+      slot.addEventListener('input', (e) => {
+        if (e.target.value && idx < slots.length - 1) {
+          slots[idx + 1].focus();
+        }
+        checkComplete();
+      });
+
+      slot.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !slot.value && idx > 0) {
+          slots[idx - 1].focus();
+        }
+      });
+    });
+
+    function checkComplete() {
+      const allFilled = Array.from(slots).every(s => s.value !== '');
+      if (allFilled) {
+        triggerOrbitAnimation();
+      } else {
+        orbitCanvas.classList.remove('active');
+      }
+    }
+
+    // Animasi Rotasi Orbit
+    function triggerOrbitAnimation() {
+      orbitCanvas.classList.add('active');
+      
+      particleGroup.animate([
+        { transform: 'rotate(0deg)' },
+        { transform: 'rotate(360deg)' }
+      ], {
+        duration: 4000,
+        iterations: Infinity,
+        easing: 'linear'
+      });
+    }
+
+    // Countdown Timer Logic
+    function startTimer() {
+      let seconds = 25;
+      const interval = setInterval(() => {
+        seconds--;
+        if (seconds >= 0) {
+          timerSpan.textContent = seconds;
+        } else {
+          clearInterval(interval);
+          document.getElementById('resendText').innerHTML = '<a href="#">Resend Code</a>';
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
